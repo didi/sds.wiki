@@ -3,8 +3,7 @@
   * 用户向导
     * [[SDS的前世今生|SDS的前世今生]]
     * [[SDS的详细设计|SDS的详细设计]]
+    * [[SDS的使用指南|SDS的使用指南]]
     * [[FAQ|FAQ]]
-  * 贡献者向导
-    * [[New Contributor Guide|New-contributor-guide]]
   * 新闻
     * [[最新动态|最新动态]]
