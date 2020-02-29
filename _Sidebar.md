@@ -1,4 +1,5 @@
   * 用户向导
+    * [[SDS整体架构|sds-architecture]]
     * [[FAQ|FAQ]]
   * 贡献者向导
     * [[New Contributor Guide|New-contributor-guide]]
