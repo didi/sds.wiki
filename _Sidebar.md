@@ -6,3 +6,5 @@
     * [[FAQ|FAQ]]
   * 贡献者向导
     * [[New Contributor Guide|New-contributor-guide]]
+  * 新闻
+    * [[最新动态|最新动态]]
