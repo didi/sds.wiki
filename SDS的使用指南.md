@@ -1,6 +1,6 @@
 * [[添加依赖和初始化|添加依赖和初始化]]
 * [[Hello World|Hello World]]
-* [[通过注解来使用|通过注解来使用]]
+* [[通过注解使用SDS|通过注解使用SDS]]
 * [[部署控制台|部署控制台]]
 * [[Dubbo接入SDS|Dubbo接入SDS]]
 * [[OkHttp接入SDS|OkHttp接入SDS]]
