@@ -1,7 +1,7 @@
-## 7. 注解支持（推荐）
+# 1. 两种注解接入方式
 SDS也支持使用注解接入，我们只需要在方法上使用 **@SdsDowngradeMethod** 即可。注解的接入方式有两种，一种是使用**Java 
 Agent**的能力来在类加载时将SDS代码植入（类似于Pinpoint的做法），另一种是利用**Aspectj**的能力来动态植入。
-### 7.1 通过Java Agent的方式使用注解
+# 2. 方式一：通过Java Agent来接入SDS注解
 第一步：通过maven依赖sds-bootstrap.jar（或者将sds-bootstrap.jar放到某个绝对路径下，例如/home/sds/lib/sds-bootstrap.jar）
 ```xml
     <dependency>
@@ -21,7 +21,7 @@ java -javaagent:/home/sds/lib/sds-bootstrap.jar MyApplication
 第三步：这样就可以直接在类方法中使用@SdsDowngradeMethod了。
 > 注意：该方式对类中的任何方法，不管是private还是public都有效。
 
-### 7.2 通过Aspectj的方式使用注解
+# 3.方式二：通过Aspectj来接入SDS注解
 第一步：项目需要依赖sds-aspectj.jar，例如：
 ```xml
     <dependency>
