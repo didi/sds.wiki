@@ -44,7 +44,18 @@ public class SdsConfiguration {
 ```xml
     <bean id="sdsPointAspect" class="com.didiglobal.sds.aspectj.SdsPointAspect"/>
 ```
-第三步：这样就可以直接在类方法中使用@SdsDowngradeMethod了。
+第三步：确保开启了Spring的Aspectj的自动代理(参见Spring文档：https://docs.spring.io/spring/docs/4.3.26.RELEASE/spring-framework-reference/htmlsingle/#aop-aspectj-support)：
+```java
+@Configuration
+@EnableAspectJAutoProxy
+public class AppConfig {
+}
+```
+也可以通过XML配置开启：
+```xml
+   <aop:aspectj-autoproxy/>
+```
+第四步：这样就可以直接在Spring Bean的方法中使用@SdsDowngradeMethod了。
 > 注意：该方式无法对类的private方法生效。
 
 > 提醒：Java Agent方式和Aspectj方式请不要同时使用！
