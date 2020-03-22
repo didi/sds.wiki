@@ -55,7 +55,7 @@ public class AppConfig {
 ```xml 
     <aop:aspectj-autoproxy/>
 ```
-第四步：这样就可以直接在Spring Bean的方法中使用@SdsDowngradeMethod了。
+第四步：这样就可以直接在Spring Bean的方法中使用**@SdsDowngradeMethod**了。
 > 注意：该方式无法对类的private方法生效。
 
 > 提醒：Java Agent方式和Spring AOP方式请不要同时使用！
