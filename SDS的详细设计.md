@@ -24,13 +24,13 @@ SDS设计初衷是提供一个简单、易用的降级工具，它需要提供�
 
 > 2. 在“两轮车事业部”应用组下新建【应用】，例如“order”。
 
-*3. 在应用order下新建两个【预案】，例如“订单系统风控依赖降级一级预案”和“订单系统风控依赖降级二级预案”。*
+> 3. 在应用order下新建两个【预案】，例如“订单系统风控依赖降级一级预案”和“订单系统风控依赖降级二级预案”。
 
-*4. 在应用order下新建“createOrderRiskCheckPoint”、 “startOrderRiskCheckPoint”和“closeOrderRiskCheckPoint”三个【降级点】（我们假设三个降级点在order中已经使用）。*
+> 4. 在应用order下新建“createOrderRiskCheckPoint”、 “startOrderRiskCheckPoint”和“closeOrderRiskCheckPoint”三个【降级点】（我们假设三个降级点在order中已经使用）。
 
-*5. 在“订单系统风控依赖降级二级预案”下给降级点“createOrderRiskCheckPoint”和“startOrderRiskCheckPoint” 分别添加一个【降级点策略】。*
+> 5. 在“订单系统风控依赖降级二级预案”下给降级点“createOrderRiskCheckPoint”和“startOrderRiskCheckPoint” 分别添加一个【降级点策略】。
 
-*6. 在“订单系统风控依赖降级一级预案”下给降级点“createOrderRiskCheckPoint”、“startOrderRiskCheckPoint”和“closeOrderRiskCheckPoint” 分别添加一个【降级点策略】。*
+> 6. 在“订单系统风控依赖降级一级预案”下给降级点“createOrderRiskCheckPoint”、“startOrderRiskCheckPoint”和“closeOrderRiskCheckPoint” 分别添加一个【降级点策略】。
 
 *7. 以上步骤做完后，order系统中的虽然已经使用了这三个降级点，但我们还没有给它们设置策略，所以它们还不能产生降级行为。这是，我们给应用order设置其【当前预案】设置为“订单系统风控依赖降级二级预案”，那么order系统中的“createOrderRiskCheckPoint”、“startOrderRiskCheckPoint”两个降级点就能拿到我们在第5步中给它们设置的策略。*
 
