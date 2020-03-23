@@ -21,7 +21,7 @@ java -javaagent:/home/sds/lib/sds-bootstrap.jar MyApplication
 第三步：这样就可以直接在类方法中使用 **@SdsDowngradeMethod** 了。
 > 注意：该方式对类中的任何方法，不管是private还是public都有效。
 
-# 3.方式二：通过Spring AOP(Aspectj方式）来接入SDS注解
+# 3. 方式二：通过Spring AOP(Aspectj方式）来接入SDS注解
 第一步：项目需要依赖sds-aspectj.jar，例如：
 ```xml
     <dependency>
