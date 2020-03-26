@@ -37,6 +37,41 @@
         SdsStrategyService.getInstance().resetOne(CREATE_ORDER_POINT, createOrderSdsStrategy);
     }
 ```
+### 4. 对业务方法进行埋点
+这里 **createOrder** 代表某个业务方法
+```java
+    /**
+     * 经过SDS包装的某个业务方法：创建订单
+     *
+     * @param userId
+     * @param address
+     * @return 创建的订单ID
+     */
+    public static Long createOrder(Long userId, String address) {
+        try {
+
+            // 1. 降级判断：如果需要降级，那我们根据业务逻辑来默认返回null（当然也可以选择抛我们自己定义的业务异常）
+            if (sdsClient.shouldDowngrade(CREATE_ORDER_POINT)) {
+                return null;
+            }
+
+            // 2. 这里写正常的业务逻辑：用控制台输出来代表业务逻辑，为简单起见，返回的订单ID随机生成
+            System.out.println("您的业务方法已经执行，userId:" + userId + ", address:" + address);
+            return ThreadLocalRandom.current().nextLong(0, 10000000);
+
+        } catch (Exception e) {
+
+            // 3. 这里用于统计异常量
+            sdsClient.exceptionSign(CREATE_ORDER_POINT, e);
+            // 记得捕获完还得抛出去
+            throw e;
+
+        } finally {
+            // 4. 回收资源，一般在finally代码中调用
+            sdsClient.downgradeFinally(CREATE_ORDER_POINT);
+        }
+    }
+```
 > 参见：https://github.com/didi/sds/blob/master/sds-example/src/main/java/com/didiglobal/sds/example/chapter1/UseOriginApi.java
 
 ## 连接sds-admin来使用的Hello World
