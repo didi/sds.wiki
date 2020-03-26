@@ -10,7 +10,12 @@
     // 保证SdsClient对象的单例使用(线程安全)
     private static SdsClient sdsClient = SdsClientFactory.getOrCreateSdsClient("BikeBusinessDepartment", "order", SERVER_URL);
 ```
-### 2. 通过代码来设置降级策略
+### 2. 设置一个降级点名称
+```java
+    // 创建订单的降级点名称
+    private static final String CREATE_ORDER_POINT = "createOrderPoint";
+```
+### 3. 通过代码来给该降级点设置降级策略
 由于我们先不使用sds-admin来配置策略，所以本地写死策略，这里我们先使用最常见的访问量降级策略。
 ```java
     static {
