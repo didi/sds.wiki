@@ -1,5 +1,6 @@
 * [[添加依赖和初始化|添加依赖和初始化]]
 * [[Hello World|Hello World]]
+* [[通过Lambda表达式简化使用|通过Lambda表达式简化使用]]
 * [[通过注解使用SDS|通过注解使用SDS]]
 * [[部署和体验控制台|部署和体验控制台]]
 * [[Dubbo接入SDS|Dubbo接入SDS]]
