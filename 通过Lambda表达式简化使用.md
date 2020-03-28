@@ -28,3 +28,4 @@
             () -> createOrder(12345L, "杭州西湖区西溪谷G座")
      );
 ```
+> 参见：https://github.com/didi/sds/blob/master/sds-example/src/main/java/com/didiglobal/sds/example/chapter2/UserSdsEasyAndSdsAdmin.java
