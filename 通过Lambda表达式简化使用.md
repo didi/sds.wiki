@@ -17,7 +17,12 @@
     private static SdsClient sdsClient = SdsClientFactory.getOrCreateSdsClient("BikeBusinessDepartment", "order",
             SERVER_URL);
 ```
-### 3. 这里假定createOrder是我们需要SDS保护的业务方法，那么我们直接使用SdsEasyUtil即可。
+### 3. 设置一个降级点名称
+```java
+    // 创建订单的降级点名称
+    private static final String CREATE_ORDER_POINT = "createOrderPoint";
+```
+### 4. 这里假定createOrder是我们需要SDS保护的业务方法，那么我们直接使用SdsEasyUtil即可。
 ```java
      Long orderId = SdsEasyUtil.invokerMethod(CREATE_ORDER_POINT, null,
             () -> createOrder(12345L, "杭州西湖区西溪谷G座")
