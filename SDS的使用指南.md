@@ -2,6 +2,7 @@
 * [[Hello World|Hello World]]
 * [[通过Lambda表达式简化使用|通过Lambda表达式简化使用]]
 * [[通过注解使用SDS|通过注解使用SDS]]
+* [[和SpringBoot打通|和SpringBoot打通]]
 * [[部署和体验控制台|部署和体验控制台]]
 * [[Dubbo接入SDS|Dubbo接入SDS]]
 * [[OkHttp接入SDS|OkHttp接入SDS]]
